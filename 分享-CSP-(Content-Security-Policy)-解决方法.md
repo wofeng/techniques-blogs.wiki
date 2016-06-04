@@ -6,12 +6,12 @@ CSP is an added layer of security that helps to detect and mitigate certain type
 简而言之，CSP规范可以设定资源(javascript, css, image, frame ….)加载域的白名单， 也可以限制内联Javascript的执行，避免由于系统漏洞导致中间人利用脚本注入攻击系统。
 
 Portal实现哪些CSP Requirements ？
-目前根据CSP规范 CCA Portal 完成了
+目前根据CSP规范 Portal 完成了
 1.	资源加载来源的检测 
 2.	重构代码消除所有内联Javascript  
 
-CCA Portal资源加载规则是什么？
-目前CCA Portal没有跨域资源加载的情况，所以设置为self 本域有效，具体可参考CSP  level 2规范[CSP evel 2规范](https://www.w3.org/TR/CSP2/)
+Portal资源加载规则是什么？
+目前 Portal没有跨域资源加载的情况，所以设置为self 本域有效，具体可参考CSP  level 2规范[CSP evel 2规范](https://www.w3.org/TR/CSP2/)
 Content-Security-Policy: 
 default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-eval' 'nonce-{random string}'; object-src 'none'; child-src 'none'
 
