@@ -101,7 +101,7 @@ TA Framework 最大的亮点支持脚本即时调试运行，借助AutoHotKey实
 ```
 include ../../common/scriptheader.ahk
 
-;----------------------------------Main Process---------------------------------------- 
+;--------------Main Process-------------
 
 !#r::      ; 按ALT + WIN + r 运行此脚本 
 
@@ -111,7 +111,7 @@ Gosub, TestCase1 ;设置需要Debug Case的label 名称
 
 ExitApp 
 
-;----------------------------------Load User Defined Veriables--------------------- 
+;------------------Load User Defined Veriables------------- 
 
 DataPreparation: appini := GetIniFile("demo.ini"); 加载用户自定义变量 
 
@@ -119,7 +119,7 @@ appobj := getKVObjFromIni(appini)
 
 return; 
 
-----------------------------------Detail Cases------------------------------------------- 
+-------------Detail Cases--------------------- 
 
 TestCase1: 
 
