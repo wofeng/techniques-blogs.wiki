@@ -21,7 +21,7 @@ Pocket TA Framework 由三部分组成，即Common模块，Lib模块和Modules�
 3.2.1.2系统初始化系统初始化程序GlobalVars主要负责初始化全局变量，同时指定快捷键支持脚本运行期的暂停(Pause)，继续(Pauseagain)，终止(ESC)和一键(PrintScreen)生成截屏文件等功能。
 
 3.2.1.3脚本模板引用文件脚本模板引用文件(scriptheader, scriptfooter)把系统运行必要的文件和初始化过程封装起来，方便测试人员编写TA 脚本。下面是脚本文件模板
-`
+```
 include ../../common/scriptheader.ahk
 
 ;----------------------------------Main Process---------------------------------- 
@@ -66,7 +66,7 @@ return
 
 include ../../common/scriptfooter.ahk
 
-`
+```
 3.2.2Lib 模块Lib模块主要含有两部分 
 1. AHK标准库 
 2.自己扩展的TA的关键字和一些常用方法。引入的部分AHK标准库是为了更方便地开发适合项目需求的功能。Scriptlib.ahk是自己开发的API集， 
@@ -98,7 +98,7 @@ ClickElement,ClickImage,ClickDragMouse, MoveMouseToCoor, MoveMouseToImage, 覆�
 对于文字验证，一种方式在文字所在区域通过拖拽把文字复制到粘贴板后进行文字比较，可以通过GetTextFromPage 方法; 另一种通过获取结果页面HTML，获取任意HTML标签内文本信息,然后进行比较，可以通过GetTextFromHtml方法。
 ### 5. 编写和Debug脚本Pocket 
 TA Framework 最大的亮点支持脚本即时调试运行，借助AutoHotKey实现一键脚本调试运行，Web脚本无需重复执行登录操作，即可实现所见即所得的效果，大大提高脚本调试，运行效率，而且调试成功的脚本无需任何语法转换就可以使用。借助Debug View工具可以观察Debug信息，非常方便。以下是Debug 脚本模板，通过按ALT+WIN+r (快捷键可随意定制)执行该脚本，ESC终止脚本运行。
-
+```
 include ../../common/scriptheader.ahk
 
 ;----------------------------------Main Process---------------------------------------- 
@@ -128,7 +128,7 @@ TestCase1:
 return
 
 include ../../common/scriptfooter.ahk
-
+```
 
 ### 6. 总结
 
@@ -147,7 +147,7 @@ Selenium具有系统和语言的优势，但限制在于元素定位方式依赖
 2. 由于采用图像和相对坐标定位方式，往往受某些因素影响，例如屏幕分辨率大小不同会导致可视化区域大小的变化，当前可视化区域以外元素无法定位；图像匹配技术采用像素点颜色比较(pixel-by-pixel)，插值像素会影响匹配结果，比如图像的缩放。
 
 项目实践下面针对WebEx Meetings项目,通过实际脚本展示如何自动化测试UI。 
-
+```
 SignIn:               ;站点URL, 当前使用的浏览器类型等配置在全局变量文件中,脚本自动处理 
 
 OpenSiteWithBrowser()          ;用指定类型浏览器打开站点首页
@@ -167,5 +167,5 @@ ClickElement(xy[1]+30 . "," . xy[2]+5,,"W") ; 通过颜色定位方法获得Sign
 WaitForImage("upload.png") ; 等待Home页面加载完毕 
 
 Return
-
+```
 ;---完----
